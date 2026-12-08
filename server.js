@@ -51,6 +51,7 @@ const MODEL_MAPPING = {
   'gpt-4':              'z-ai/glm-5.3',
 
   // --- Moonshot Kimi ---
+  'kimi-k3.1-pro':      'moonshotai/kimi-k3.1-pro',
   'kimi-k3':            'moonshotai/kimi-k3',                 // ~2.8T MoE, 1M ctx (heavily rate limited on free tier)
   'kimi':               'moonshotai/kimi-k3',
   'kimi-k2.6':          'moonshotai/kimi-k2.6',               // 262K ctx, more reliable than K3
