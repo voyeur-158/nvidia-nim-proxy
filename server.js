@@ -500,7 +500,7 @@ app.post('/v1/chat/completions', async (req, res) => {
 
   } catch (error) {
     console.error('Proxy error:', error.message);
-    console.error('Upstream body:', JSON.stringify(error.response?.data), '| model:', error.config?.data && JSON.parse(error.config.data).model);
+        console.error('Upstream status:', error.response?.status, '| model:', error.config?.data && JSON.parse(error.config.data).model);
 
     let errorMessage = error.message || 'Internal server error';
     if (error.response?.status === 401) {
