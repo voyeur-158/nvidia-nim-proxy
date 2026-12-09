@@ -217,6 +217,9 @@ async function makeNimRequest(nimRequest, stream) {
     // chat_template_kwargs are model-specific — recompute for the fallback model
     delete attemptRequest.chat_template_kwargs;
     applyThinkingMode(attemptRequest);
+        if (modelAttempt === 'moonshotai/kimi-k3.1-pro') {
+      for (const key of ['temperature', 'top_p', 'frequency_penalty', 'presence_penalty', 'stop']) delete attemptRequest[key];
+    }
 
     const startedAt = Date.now();
     console.log(`➡️  Trying ${modelAttempt} (attempt ${i + 1}/${modelsToTry.length})`);
